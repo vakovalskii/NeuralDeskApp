@@ -52,10 +52,10 @@ export function getFileDiffStats(filePath: string, cwd: string): { additions: nu
         // git status --short format: "?? filename" for untracked new files
         if (statusOutput && statusOutput.startsWith('??')) {
           // New file, count lines
-          const { readFile } = require('fs');
+          const { readFileSync } = require('fs');
           const { resolve } = require('path');
           const fullFilePath = resolve(cwd, filePath);
-          const content = readFile(fullFilePath, 'utf-8');
+          const content = readFileSync(fullFilePath, 'utf-8');
           const lineCount = content.split('\n').length;
           return { additions: lineCount, deletions: 0 };
         }
